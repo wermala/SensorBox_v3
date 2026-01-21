@@ -1,0 +1,32 @@
+# Allow provisioning Wi-Fi via serial
+improv_serial:
+
+wifi:
+  id: wifi_id
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  reboot_timeout: 0s
+  
+  ap:
+    ssid: !secret wifi_ap_ssid
+    password: !secret wifi_ap_password
+    ap_timeout: 10s
+
+# Time configuration for clock - SWITZERLAND (Berne)
+time:
+  - platform: sntp
+    id: esptime
+    timezone: Europe/Zurich
+    servers:
+      - time.google.com
+      - 0.ch.pool.ntp.org
+      - 1.ch.pool.ntp.org
+
+dashboard_import:
+  package_import_url: "github://esphome/firmware/esphome-web/esp32s2.yaml@main"
+  import_full_config: true
+
+web_server:
+
+debug:
+  update_interval: 5s
