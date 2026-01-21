@@ -17,6 +17,9 @@ substitutions:
 packages:
   commons: !include packages/commons.yaml
   globals: !include packages/globals.yaml
+  colors: !include packages/colors.yaml
+  fonts: !include packages/fonts.yaml
+  graphs: !include packages/graphs.yaml
   wifi: !include packages/wifi.yaml
   sensors: !include packages/sensors.yaml
   display: !include packages/display.yaml
