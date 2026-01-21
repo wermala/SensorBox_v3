@@ -25,6 +25,8 @@ color:
     hex: "007700"
   - id: dim_red
     hex: "770000"
+  - id: dim_orange
+    hex: "774400"
   - id: black
     hex: "000000"
 
