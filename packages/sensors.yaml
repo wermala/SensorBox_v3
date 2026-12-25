@@ -140,9 +140,21 @@ sensor:
     temperature:
       name: "AHT20 Temperature"
       id: temp_aht20
+      filters:
+        - lambda: |-
+            float corr = id(temp_correction).state;
+            return isnan(corr) ? x : x + corr;
     humidity:
       name: "AHT20 Humidity"
       id: hum_aht20
+      filters:
+        - lambda: |-
+            float corr = id(temp_correction).state;
+            float t = id(temp_aht20).state;
+            if (isnan(corr) || isnan(t)) return x;
+            float raw = t - corr;
+            float rh = x * exp(17.62 * raw / (243.12 + raw) - 17.62 * t / (243.12 + t));
+            return rh > 100.0f ? 100.0f : rh;
     update_interval: 10s
 
   - platform: bmp280_i2c
@@ -288,3 +300,16 @@ sensor:
       if (isnan(voc)) return NAN;
       return (voc > 1000) ? 1000 : voc;
     update_interval: 5s
+
+number:
+  - platform: template
+    id: temp_correction
+    name: "Temperature correction"
+    unit_of_measurement: "°C"
+    entity_category: config
+    min_value: -5
+    max_value: 5
+    step: 0.1
+    initial_value: 0
+    optimistic: true
+    restore_value: true
