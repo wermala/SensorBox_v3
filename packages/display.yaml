@@ -1,102 +1,35 @@
 # ============================
-    
+# Display Package for SensorBox
+# ============================
 
-  - id: particles_graph
-    duration: 1h
-    x_grid: 20min
-    width: 151
-    height: 51
+# ----------------------------
+# BRIGHTNESS CONTROL
+# ----------------------------
+number:
+  - platform: template
+    id: display_brightness
+    name: "Display Brightness"
     min_value: 0
-    max_value: 50
-    traces:
-      - sensor: pm1_pms
-        line_type: SOLID
-        color: red
-      - sensor: pm25_pms
-        line_type: SOLID
-        color: orange
-      - sensor: pm10_pms
-        line_type: SOLID
-        color: yellow
-
-  # 24h Graphs - Reduced grid density
-  - id: temperature_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 15
-    max_value: 30
-    traces:
-      - sensor: temperature
-        line_type: SOLID
-        color: blue
-
-  - id: humidity_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 1
     max_value: 100
-    traces:
-      - sensor: humidity
-        line_type: SOLID
-        color: green
+    step: 1
+    initial_value: 33  # %CHANGED FROM 50 TO 33
+    restore_value: yes
+    optimistic: true
+    on_value:
+      then:
+        - light.turn_on:
+            id: back_light
+            brightness: !lambda 'return x / 100.0;'
 
-  - id: pressure_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 950
-    max_value: 1050
-    traces:
-      - sensor: pres_bmp280
-        line_type: SOLID
-        color: magenta
-
-  - id: co2_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 1
-    max_value: 3000
-    traces:
-      - sensor: co2_scd40
-        line_type: SOLID
-        color: cyan
-
-  - id: voc_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 1
-    max_value: 3000
-    traces:
-      - sensor: tvoc_sgp30
-        line_type: SOLID
-        color: orange
-
-  - id: particles_graph_24h
-    duration: 24h
-    x_grid: 6h
-    width: 151
-    height: 51
-    min_value: 0
-    max_value: 50
-    traces:
-      - sensor: pm1_pms
-        line_type: SOLID
-        color: red
-      - sensor: pm25_pms
-        line_type: SOLID
-        color: orange
-      - sensor: pm10_pms
-        line_type: SOLID
-        color: yellow
+# Set brightness immediately on boot to prevent scan lines
+esphome:
+  on_boot:
+    priority: 600
+    then:
+      - delay: 100ms  # Short delay to ensure PWM is ready
+      - light.turn_on:
+          id: back_light
+          brightness: !lambda 'return id(display_brightness).state / 100.0;'
 
 # ----------------------------
 # PSRAM

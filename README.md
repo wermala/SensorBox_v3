@@ -88,7 +88,7 @@ Edit `secrets.yaml` with your WiFi credentials and API key:
 ```yaml
 # WiFi AP mode (HotSpot)
 wifi_ap_ssid: "SensorBox_V2"
-wifi_ap_password: "SensorBox_V2"
+wifi_ap_password: "ChooseAStrongPassword"
 
 # WiFi Station mode
 wifi_ssid: "YourWiFiSSID"
